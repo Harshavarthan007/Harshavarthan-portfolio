@@ -8,6 +8,8 @@ import {
   FaGithub,
 } from "react-icons/fa";
 
+import { FaJava } from "react-icons/fa6";
+
 import "./Skills.css";
 
 function Skills() {
@@ -31,6 +33,10 @@ function Skills() {
     {
       name: "Bootstrap",
       icon: <FaBootstrap />,
+    },
+    {
+      name: "Java",
+      icon: <FaJava />,
     },
     {
       name: "Git",
@@ -58,10 +64,8 @@ function Skills() {
         <div className="skills-grid">
           {skills.map((skill, index) => (
             <div className="skill-card" key={index}>
-              {/* Separate Icon */}
               <div className="skill-icon">{skill.icon}</div>
 
-              {/* Skill Name */}
               <h3>{skill.name}</h3>
             </div>
           ))}

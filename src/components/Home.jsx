@@ -14,7 +14,7 @@ function Home() {
             Hi, I'm <span>Harshavarthan A</span>
           </h1>
 
-          <h2>Frontend Developer</h2>
+          <h2>Frontend and Full Stack Developer</h2>
 
           <p className="home-description">
             I build responsive, modern and user-friendly web applications using
