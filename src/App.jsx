@@ -1,10 +1,10 @@
-import Navbar from "./components/Navbar";
+import Navbar from "./components/navbar";
 import Home from "./components/Home";
 import About from "./components/About";
 import Education from "./components/Education";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Contact from "./components/Contact";
+import Skills from "./components/skills";
+import Projects from "./components/projects";
+import Contact from "./components/contact";
 import Footer from "./components/Footer";
 
 import "./App.css";
@@ -12,7 +12,6 @@ import "./App.css";
 function App() {
   return (
     <div className="app">
-
       <Navbar />
 
       <main>
@@ -25,7 +24,6 @@ function App() {
       </main>
 
       <Footer />
-
     </div>
   );
 }
