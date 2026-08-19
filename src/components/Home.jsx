@@ -14,7 +14,7 @@ function Home() {
             Hi, I'm <span>Harshavarthan A</span>
           </h1>
 
-          <h2>Frontend and Full Stack Developer</h2>
+          <h2>Frontend Developer</h2>
 
           <p className="home-description">
             I build responsive, modern and user-friendly web applications using
@@ -30,7 +30,11 @@ function Home() {
             </a>
 
             {/* Download CV */}
-            <a href="/resume.pdf" className="home-secondary-btn" download>
+            <a
+              href="/Harshavarthan_A_Frontend%20Developer_Resume.pdf"
+              className="home-secondary-btn"
+              download
+            >
               Download CV
               <FiDownload />
             </a>

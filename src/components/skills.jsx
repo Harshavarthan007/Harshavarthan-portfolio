@@ -8,8 +8,6 @@ import {
   FaGithub,
 } from "react-icons/fa";
 
-import { FaJava } from "react-icons/fa6";
-
 import "./Skills.css";
 
 function Skills() {
@@ -33,10 +31,6 @@ function Skills() {
     {
       name: "Bootstrap",
       icon: <FaBootstrap />,
-    },
-    {
-      name: "Java",
-      icon: <FaJava />,
     },
     {
       name: "Git",
