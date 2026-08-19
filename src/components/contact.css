@@ -1,0 +1,277 @@
+.contact {
+  background: #ffffff;
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 70px;
+  align-items: start;
+}
+
+/* =========================
+   CONTACT INFO
+========================= */
+
+.contact-info {
+  animation: contactInfoAppear 0.8s ease-out both;
+}
+
+.contact-info h3 {
+  font-size: 28px;
+  color: #222;
+  margin-bottom: 15px;
+}
+
+.contact-info > p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+/* =========================
+   CONTACT ITEMS
+========================= */
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+
+  animation: contactItemAppear 0.7s ease-out both;
+}
+
+.contact-item:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.contact-item:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.contact-item:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.contact-icon {
+  min-width: 45px;
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #f0efff;
+
+  color: #6c63ff;
+
+  font-size: 18px;
+}
+
+.contact-item span {
+  display: block;
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 3px;
+}
+
+.contact-item a,
+.contact-item p {
+  font-size: 14px;
+  color: #444;
+}
+
+.contact-item a:hover {
+  color: #6c63ff;
+}
+
+/* =========================
+   CONTACT FORM
+========================= */
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  animation: contactFormAppear 0.9s ease-out 0.2s both;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+
+  border: 1px solid #e2e2e2;
+
+  outline: none;
+
+  padding: 14px 16px;
+
+  border-radius: 5px;
+
+  background: #fafafa;
+
+  color: #333;
+
+  font-size: 13px;
+
+  transition: 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #6c63ff;
+
+  background: white;
+
+  box-shadow: 0 5px 15px rgba(108, 99, 255, 0.08);
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.contact-form button {
+  width: fit-content;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border: none;
+
+  background: #6c63ff;
+
+  color: white;
+
+  padding: 13px 22px;
+
+  border-radius: 5px;
+
+  cursor: pointer;
+
+  font-weight: 600;
+
+  font-size: 13px;
+
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 10px 25px rgba(108, 99, 255, 0.25);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes contactInfoAppear {
+  from {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes contactItemAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contactFormAppear {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 800px) {
+  .contact-container {
+    grid-template-columns: 1fr;
+
+    gap: 45px;
+  }
+
+  .contact-info {
+    animation-name: contactInfoAppearMobile;
+  }
+
+  .contact-form {
+    animation-name: contactFormAppearMobile;
+  }
+}
+
+@keyframes contactInfoAppearMobile {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contactFormAppearMobile {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 550px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form {
+    gap: 15px;
+  }
+}

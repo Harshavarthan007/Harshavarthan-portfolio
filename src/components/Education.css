@@ -1,0 +1,345 @@
+/* =========================
+   EDUCATION SECTION
+========================= */
+
+.education {
+  min-height: 100vh;
+
+  padding: 110px 30px;
+
+  background: #f8f9ff;
+
+  display: flex;
+
+  justify-content: center;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.education-container {
+  width: 100%;
+
+  max-width: 1000px;
+
+  margin: 0 auto;
+}
+
+/* =========================
+   HEADING
+========================= */
+
+.education-heading {
+  text-align: center;
+
+  margin-bottom: 65px;
+}
+
+.education-small-title {
+  color: #6c63ff;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+
+  margin-bottom: 10px;
+}
+
+.education-heading h2 {
+  color: #222222;
+
+  font-size: 48px;
+
+  font-weight: 700;
+
+  margin: 0;
+}
+
+.education-heading h2 span {
+  color: #6c63ff;
+}
+
+.education-line {
+  width: 55px;
+
+  height: 4px;
+
+  background: #6c63ff;
+
+  border-radius: 10px;
+
+  margin: 18px auto 0;
+}
+
+/* =========================
+   TIMELINE
+========================= */
+
+.education-timeline {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 25px;
+}
+
+/* Vertical line */
+
+.education-timeline::before {
+  content: "";
+
+  position: absolute;
+
+  left: 28px;
+
+  top: 30px;
+
+  bottom: 30px;
+
+  width: 2px;
+
+  background: #dcd9ff;
+}
+
+/* =========================
+   EDUCATION ITEM
+========================= */
+
+.education-item {
+  position: relative;
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 25px;
+}
+
+/* =========================
+   ICON
+========================= */
+
+.education-icon {
+  min-width: 58px;
+
+  width: 58px;
+
+  height: 58px;
+
+  border-radius: 50%;
+
+  background: #6c63ff;
+
+  color: #ffffff;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 22px;
+
+  z-index: 2;
+
+  box-shadow: 0 8px 20px rgba(108, 99, 255, 0.2);
+}
+
+/* =========================
+   CARD
+========================= */
+
+.education-card {
+  flex: 1;
+
+  padding: 25px 28px;
+
+  background: #ffffff;
+
+  border: 1px solid #eeeeee;
+
+  border-radius: 10px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+
+  transition: 0.3s;
+}
+
+.education-card:hover {
+  transform: translateY(-4px);
+
+  border-color: #6c63ff;
+
+  box-shadow: 0 15px 35px rgba(108, 99, 255, 0.1);
+}
+
+/* =========================
+   YEAR
+========================= */
+
+.education-year {
+  display: inline-block;
+
+  padding: 5px 12px;
+
+  background: #eeeaff;
+
+  color: #6c63ff;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  margin-bottom: 12px;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.education-card h3 {
+  color: #222222;
+
+  font-size: 21px;
+
+  margin: 0 0 8px;
+
+  font-weight: 650;
+}
+
+/* =========================
+   SCHOOL / COLLEGE
+========================= */
+
+.education-card h4 {
+  color: #666666;
+
+  font-size: 15px;
+
+  font-weight: 500;
+
+  margin: 0 0 10px;
+
+  line-height: 1.5;
+}
+
+/* =========================
+   SCORE
+========================= */
+
+.education-card p {
+  color: #6c63ff;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  margin: 0;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 700px) {
+  .education {
+    padding: 90px 20px;
+  }
+
+  .education-heading h2 {
+    font-size: 42px;
+  }
+
+  .education-timeline::before {
+    left: 24px;
+  }
+
+  .education-icon {
+    min-width: 50px;
+
+    width: 50px;
+
+    height: 50px;
+
+    font-size: 19px;
+  }
+
+  .education-item {
+    gap: 18px;
+  }
+
+  .education-card {
+    padding: 21px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 500px) {
+  .education {
+    padding: 75px 15px;
+  }
+
+  .education-heading {
+    margin-bottom: 45px;
+  }
+
+  .education-small-title {
+    font-size: 12px;
+  }
+
+  .education-heading h2 {
+    font-size: 34px;
+  }
+
+  .education-item {
+    gap: 13px;
+  }
+
+  .education-timeline::before {
+    left: 20px;
+  }
+
+  .education-icon {
+    min-width: 42px;
+
+    width: 42px;
+
+    height: 42px;
+
+    font-size: 17px;
+  }
+
+  .education-card {
+    padding: 17px;
+  }
+
+  .education-year {
+    font-size: 11px;
+
+    padding: 4px 9px;
+  }
+
+  .education-card h3 {
+    font-size: 17px;
+  }
+
+  .education-card h4 {
+    font-size: 13px;
+  }
+
+  .education-card p {
+    font-size: 13px;
+  }
+}
