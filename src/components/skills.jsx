@@ -8,7 +8,7 @@ import {
   FaGithub,
 } from "react-icons/fa";
 
-import "./Skills.css";
+import "./skills.css";
 
 function Skills() {
   const skills = [

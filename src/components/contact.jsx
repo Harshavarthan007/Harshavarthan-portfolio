@@ -1,6 +1,6 @@
 import { FiMail, FiMapPin, FiPhone, FiSend } from "react-icons/fi";
 
-import "./Contact.css";
+import "./contact.css";
 
 function Contact() {
   return (

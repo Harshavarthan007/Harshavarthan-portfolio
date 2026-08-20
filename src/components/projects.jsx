@@ -1,6 +1,6 @@
 import { FiGithub, FiExternalLink } from "react-icons/fi";
 
-import "./Projects.css";
+import "./projects.css";
 
 function Projects() {
   const projects = [
