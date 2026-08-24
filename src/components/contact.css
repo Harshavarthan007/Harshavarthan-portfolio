@@ -4,18 +4,12 @@
 
 .contact-container {
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 70px;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
   align-items: start;
 }
 
-/* =========================
-   CONTACT INFO
-========================= */
-
-.contact-info {
-  animation: contactInfoAppear 0.8s ease-out both;
-}
+/* Contact Information */
 
 .contact-info h3 {
   font-size: 28px;
@@ -24,180 +18,169 @@
 }
 
 .contact-info > p {
-  color: #777;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.8;
+  color: #777;
   margin-bottom: 30px;
 }
 
-/* =========================
-   CONTACT ITEMS
-========================= */
+/* Contact Items */
 
 .contact-item {
   display: flex;
   align-items: center;
   gap: 15px;
-  margin-bottom: 22px;
-
-  animation: contactItemAppear 0.7s ease-out both;
-}
-
-.contact-item:nth-child(1) {
-  animation-delay: 0.2s;
-}
-
-.contact-item:nth-child(2) {
-  animation-delay: 0.3s;
-}
-
-.contact-item:nth-child(3) {
-  animation-delay: 0.4s;
+  margin-bottom: 25px;
 }
 
 .contact-icon {
-  min-width: 45px;
   width: 45px;
   height: 45px;
-
+  border-radius: 10px;
+  background: #f4f3ff;
+  color: #6c63ff;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  border-radius: 50%;
-
-  background: #f0efff;
-
-  color: #6c63ff;
-
-  font-size: 18px;
+  font-size: 20px;
+  flex-shrink: 0;
 }
 
 .contact-item span {
   display: block;
   font-size: 12px;
   color: #999;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
-.contact-item a,
-.contact-item p {
+.contact-item a {
   font-size: 14px;
-  color: #444;
+  color: #555;
+  text-decoration: none;
+  transition: 0.3s;
 }
 
 .contact-item a:hover {
   color: #6c63ff;
 }
 
-/* =========================
-   CONTACT FORM
-========================= */
+.contact-item p {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Contact Form */
 
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-
-  animation: contactFormAppear 0.9s ease-out 0.2s both;
+  gap: 15px;
 }
 
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  gap: 15px;
 }
 
 .contact-form input,
 .contact-form textarea {
   width: 100%;
-
-  border: 1px solid #e2e2e2;
-
-  outline: none;
-
+  box-sizing: border-box;
   padding: 14px 16px;
-
-  border-radius: 5px;
-
-  background: #fafafa;
-
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+  background: #fff;
   color: #333;
-
-  font-size: 13px;
-
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
   transition: 0.3s;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #aaa;
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
   border-color: #6c63ff;
-
-  background: white;
-
-  box-shadow: 0 5px 15px rgba(108, 99, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.08);
 }
 
 .contact-form textarea {
   resize: vertical;
+  min-height: 150px;
 }
 
-/* =========================
-   BUTTON
-========================= */
+/* Send Button */
 
 .contact-form button {
   width: fit-content;
-
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
   border: none;
-
+  border-radius: 8px;
   background: #6c63ff;
-
-  color: white;
-
-  padding: 13px 22px;
-
-  border-radius: 5px;
-
-  cursor: pointer;
-
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
   font-weight: 600;
-
-  font-size: 13px;
-
+  cursor: pointer;
   transition: 0.3s;
 }
 
 .contact-form button:hover {
-  transform: translateY(-3px);
-
-  box-shadow: 0 10px 25px rgba(108, 99, 255, 0.25);
+  background: #574fe6;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(108, 99, 255, 0.25);
 }
 
-/* =========================
-   ANIMATIONS
-========================= */
-
-@keyframes contactInfoAppear {
-  from {
-    opacity: 0;
-    transform: translateX(-35px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.contact-form button svg {
+  font-size: 17px;
 }
 
-@keyframes contactItemAppear {
+/* Success & Error Messages */
+
+.form-message {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 18px;
+  margin-bottom: 0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  animation: messageSlide 0.4s ease;
+}
+
+/* Success */
+
+.success-message {
+  background: #e8fff1;
+  color: #159447;
+  border: 1px solid #8ee5b0;
+}
+
+/* Error */
+
+.error-message {
+  background: #fff0f0;
+  color: #d93636;
+  border: 1px solid #ffaaaa;
+}
+
+/* Message Animation */
+
+@keyframes messageSlide {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(-10px);
   }
 
   to {
@@ -206,72 +189,45 @@
   }
 }
 
-@keyframes contactFormAppear {
-  from {
-    opacity: 0;
-    transform: translateX(40px);
-  }
+/* Tablet */
 
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* =========================
-   TABLET
-========================= */
-
-@media (max-width: 800px) {
+@media (max-width: 950px) {
   .contact-container {
     grid-template-columns: 1fr;
-
-    gap: 45px;
+    gap: 40px;
   }
 
-  .contact-info {
-    animation-name: contactInfoAppearMobile;
-  }
-
-  .contact-form {
-    animation-name: contactFormAppearMobile;
+  .contact-info h3 {
+    font-size: 25px;
   }
 }
 
-@keyframes contactInfoAppearMobile {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
+/* Mobile */
+
+@media (max-width: 650px) {
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes contactFormAppearMobile {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 550px) {
   .form-row {
     grid-template-columns: 1fr;
+    gap: 15px;
   }
 
-  .contact-form {
-    gap: 15px;
+  .contact-info h3 {
+    font-size: 23px;
+  }
+
+  .contact-info > p {
+    font-size: 14px;
+  }
+
+  .contact-form button {
+    width: 100%;
+  }
+
+  .contact-item {
+    margin-bottom: 20px;
   }
 }

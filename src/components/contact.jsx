@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { FiMail, FiMapPin, FiPhone, FiSend } from "react-icons/fi";
 import emailjs from "@emailjs/browser";
 import "./contact.css";
 
 function Contact() {
+  const [status, setStatus] = useState("");
+
   const sendEmail = (e) => {
     e.preventDefault();
 
@@ -13,12 +16,22 @@ function Contact() {
       .then(
         (result) => {
           console.log("Email sent successfully:", result.text);
-          alert("Message sent successfully!");
+
+          setStatus("success");
           e.target.reset();
+
+          setTimeout(() => {
+            setStatus("");
+          }, 4000);
         },
         (error) => {
           console.error("EmailJS Error:", error);
-          alert("Failed to send message. Please try again later.");
+
+          setStatus("error");
+
+          setTimeout(() => {
+            setStatus("");
+          }, 4000);
         },
       );
   };
@@ -31,6 +44,7 @@ function Contact() {
       </div>
 
       <div className="contact-container">
+        {/* Contact Information */}
         <div className="contact-info">
           <h3>Let's work together</h3>
 
@@ -39,6 +53,7 @@ function Contact() {
             Full Stack Developer. Feel free to contact me.
           </p>
 
+          {/* Email */}
           <div className="contact-item">
             <div className="contact-icon">
               <FiMail />
@@ -52,6 +67,7 @@ function Contact() {
             </div>
           </div>
 
+          {/* Phone */}
           <div className="contact-item">
             <div className="contact-icon">
               <FiPhone />
@@ -63,6 +79,7 @@ function Contact() {
             </div>
           </div>
 
+          {/* Location */}
           <div className="contact-item">
             <div className="contact-icon">
               <FiMapPin />
@@ -75,6 +92,7 @@ function Contact() {
           </div>
         </div>
 
+        {/* Contact Form */}
         <form className="contact-form" onSubmit={sendEmail}>
           <div className="form-row">
             <input
@@ -100,6 +118,20 @@ function Contact() {
             placeholder="Your Message"
             required
           ></textarea>
+
+          {/* Success Message */}
+          {status === "success" && (
+            <div className="form-message success-message">
+              ✓ Message sent successfully!
+            </div>
+          )}
+
+          {/* Error Message */}
+          {status === "error" && (
+            <div className="form-message error-message">
+              ✕ Failed to send message. Please try again.
+            </div>
+          )}
 
           <button type="submit">
             Send Message
