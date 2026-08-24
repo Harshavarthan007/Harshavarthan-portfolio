@@ -1,8 +1,28 @@
 import { FiMail, FiMapPin, FiPhone, FiSend } from "react-icons/fi";
-
+import emailjs from "@emailjs/browser";
 import "./contact.css";
 
 function Contact() {
+  const sendEmail = (e) => {
+    e.preventDefault();
+
+    emailjs
+      .sendForm("service_iok6x4x", "template_dqczwcs", e.target, {
+        publicKey: "BkokpZDtEv-erpyNs",
+      })
+      .then(
+        (result) => {
+          console.log("Email sent successfully:", result.text);
+          alert("Message sent successfully!");
+          e.target.reset();
+        },
+        (error) => {
+          console.error("EmailJS Error:", error);
+          alert("Failed to send message. Please try again later.");
+        },
+      );
+  };
+
   return (
     <section id="contact" className="section contact">
       <div className="section-title">
@@ -55,16 +75,31 @@ function Contact() {
           </div>
         </div>
 
-        <form className="contact-form" onSubmit={(e) => e.preventDefault()}>
+        <form className="contact-form" onSubmit={sendEmail}>
           <div className="form-row">
-            <input type="text" placeholder="Your Name" required />
+            <input
+              type="text"
+              name="from_name"
+              placeholder="Your Name"
+              required
+            />
 
-            <input type="email" placeholder="Your Email" required />
+            <input
+              type="email"
+              name="from_email"
+              placeholder="Your Email"
+              required
+            />
           </div>
 
-          <input type="text" placeholder="Subject" required />
+          <input type="text" name="subject" placeholder="Subject" required />
 
-          <textarea rows="7" placeholder="Your Message" required></textarea>
+          <textarea
+            name="message"
+            rows="7"
+            placeholder="Your Message"
+            required
+          ></textarea>
 
           <button type="submit">
             Send Message
